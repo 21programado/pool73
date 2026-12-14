@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pool para dos</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>🎱 Pool para dos</h1>
+
+    <section id="lobby">
+      <button id="create">Crear sala</button>
+      <p>o únete con un código:</p>
+      <div class="row">
+        <input id="code" maxlength="8" placeholder="ABCD" autocapitalize="characters">
+        <button id="joinBtn">Entrar</button>
+      </div>
+    </section>
+
+    <section id="game" hidden>
+      <div class="row small">
+        <input id="link" readonly>
+        <button id="copy">Copiar enlace</button>
+      </div>
+      <div id="status"></div>
+      <div id="msg"></div>
+      <canvas id="table"></canvas>
+      <div class="bar"><div id="power"></div></div>
+      <div class="row info">
+        <span id="mine"></span>
+        <span id="theirs"></span>
+      </div>
+      <div id="pocketed"></div>
+      <button id="rematch" hidden>Revancha</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/static/game.js"></script>
+</body>
+</html>
