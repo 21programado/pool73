@@ -15,6 +15,7 @@ sessions = {}   # sid -> (código, índice de jugador)
 
 R = 10                       # radio de bola
 L, RT, T, B = 30, 770, 30, 370   # límites del paño
+MAXV = 7.0                   # velocidad máxima coherente con game.js
 
 
 def group_of(i):
@@ -134,8 +135,8 @@ def on_shot(data):
         except (KeyError, TypeError, ValueError):
             return
         sp = hypot(vx, vy)
-        if sp > 16:
-            vx, vy = vx / sp * 16, vy / sp * 16
+        if sp > MAXV:
+            vx, vy = vx / sp * MAXV, vy / sp * MAXV
         cue = room["balls"][0]
         if room["inHand"]:
             cue["x"] = min(max(cx, L + R), RT - R)
@@ -214,7 +215,7 @@ def on_result(data):
             broadcast(code)
             return
 
-        own = [i for i in objs if g[idx] and group_of(i) == g[idx]]
+        own = [i for i in objs if g[idx] is not None and group_of(i) == g[idx]]
         if scratch:
             cue = by_id[0]
             cue["in"], cue["x"], cue["y"] = False, 220.0, 200.0
