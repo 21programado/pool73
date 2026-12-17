@@ -1,6 +1,6 @@
 (() => {
   const W = 800, H = 400, R = 10, L = 30, RT = 770, T = 30, B = 370, PR = 20;
-  const MAXV = 16, MAXPULL = 150;
+  const MAXV = 7, MAXPULL = 170;
   const POCKETS = [[L, T], [400, T], [RT, T], [L, B], [400, B], [RT, B]];
   const COL = {
     1: '#f5c400', 2: '#1a4fd6', 3: '#e02b20', 4: '#5b2a86',
@@ -150,7 +150,8 @@
     const a = aim; aim = null;
     const dx = a.sx - a.cx, dy = a.sy - a.cy, d = Math.hypot(dx, dy);
     if (d < 10 || !myTurn()) return;
-    const sp = Math.max(1.5, Math.min(d, MAXPULL) / MAXPULL * MAXV);
+    const ratio = Math.min(d, MAXPULL) / MAXPULL;
+    const sp = Math.max(0.8, Math.pow(ratio, 1.35) * MAXV);
     const vx = dx / d * sp, vy = dy / d * sp;
     const cue = balls[0];
     cue.vx = vx; cue.vy = vy;
